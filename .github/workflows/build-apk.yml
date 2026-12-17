@@ -41,12 +41,7 @@ jobs:
             cp icon-base.png "$dir/ic_launcher_round.png"
             cp icon-full.png "$dir/ic_launcher_foreground.png"
           done
-          cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <color name="ic_launcher_background">#1D63B8</color>
-          </resources>
-          EOF
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#1D63B8</color>\n</resources>\n' > android/app/src/main/res/values/ic_launcher_background.xml
 
       - name: Build Debug APK
         run: |
