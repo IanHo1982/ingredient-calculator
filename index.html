@@ -8,33 +8,34 @@
     :root { --bg: #F2F4F8; --card: #FFFFFF; --text: #1E293B; --blue: #0047AB; --border: #E2E8F0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; }
-    .app { width: 100%; max-width: 480px; min-height: 100vh; padding: 16px 16px 28px; display: flex; flex-direction: column; transition: padding-bottom 0.25s; }
-    .app.kb-open { padding-bottom: 270px; }
-    .top-bar { display: flex; gap: 10px; margin-bottom: 16px; }
-    .btn { border: none; border-radius: 12px; font-size: 16px; font-weight: 700; color: #FFF; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.12s; }
+    .app { width: 100%; max-width: 480px; min-height: 100vh; padding: 14px 16px 24px; display: flex; flex-direction: column; transition: padding-bottom 0.22s; }
+    .app.kb-open { padding-bottom: 36vh; }
+    .top-bar { display: flex; gap: 10px; margin-bottom: 14px; }
+    .btn { border: none; border-radius: 12px; font-size: 16px; font-weight: 700; color: #FFF; height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.12s; }
     .btn:active { transform: scale(0.96); }
-    .btn-lang { width: 52px; flex-shrink: 0; background: linear-gradient(135deg, #0052CC, #003E99); }
+    .btn-lang { width: 50px; flex-shrink: 0; background: linear-gradient(135deg, #0052CC, #003E99); }
     .btn-clear { flex: 1; background: linear-gradient(135deg, #FF7A00, #EA580C); }
     .btn-calc { flex: 1.25; background: linear-gradient(135deg, #22C55E, #15803D); }
-    .card { background: var(--card); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); border: 1px solid rgba(255,255,255,0.8); }
+    .card { background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.06); border: 1px solid rgba(255,255,255,0.8); }
     .card-m { background: linear-gradient(135deg, #FFFBEB 0%, #FEF08A 55%, #FDE047 100%); border: 1px solid #FDE047; }
-    .card-hd { display: flex; align-items: center; margin-bottom: 14px; font-size: 17px; font-weight: 800; color: #0F172A; }
-    .bar { width: 4px; height: 18px; background: var(--blue); border-radius: 4px; margin-right: 10px; flex-shrink: 0; }
+    .card-hd { display: flex; align-items: center; margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #0F172A; }
+    .bar { width: 4px; height: 17px; background: var(--blue); border-radius: 4px; margin-right: 9px; flex-shrink: 0; }
     .req { color: #DC2626; font-size: 13px; font-weight: 700; margin-left: 6px; }
-    .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .row:last-child { margin-bottom: 0; }
     .lbl { font-size: 15px; font-weight: 700; color: #334155; width: 38%; }
-    .inp { width: 62%; height: 44px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; font-size: 18px; font-weight: 800; color: #0F172A; display: flex; align-items: center; cursor: pointer; transition: 0.2s; overflow: hidden; }
+    .inp { width: 62%; height: 42px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; font-size: 18px; font-weight: 800; color: #0F172A; display: flex; align-items: center; cursor: pointer; transition: 0.2s; overflow: hidden; }
     .card:not(.card-m) .inp { background: #F8FAFC; }
     .inp.empty { color: #94A3B8; font-weight: 500; font-size: 15px; }
     .inp.active-inp { border-color: var(--blue); background: #FFFFFF !important; box-shadow: 0 0 0 3px rgba(0,71,171,0.18); }
     .inp.active-inp.empty { color: transparent; }
     .dec-blue { color: rgb(0, 0, 255); font-weight: 800; }
-    .res-box { width: 62%; height: 44px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 800; color: #0F172A; }
+    .res-box { width: 62%; height: 42px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 800; color: #0F172A; }
     .card-m .res-box { color: #0F172A; border-color: rgba(234,179,8,0.4); }
     .unit { font-size: 13px; font-weight: 600; color: #94A3B8; }
-    .btn-back { width: 100%; height: 52px; background: linear-gradient(135deg, #0052CC, #003A99); font-size: 17px; margin: 6px 0 18px; border-radius: 14px; }
-    .copy { margin-top: auto; text-align: center; font-size: 12px; color: #64748B; padding-top: 12px; letter-spacing: 0.5px; }
+    .btn-back { width: 100%; height: 50px; background: linear-gradient(135deg, #0052CC, #003A99); font-size: 17px; margin: 4px 0 10px; border-radius: 14px; }
+    .btn-exit { width: 100%; height: 50px; background: linear-gradient(135deg, #EF4444, #B91C1C); font-size: 17px; margin: 4px 0 14px; border-radius: 14px; }
+    .copy { margin-top: auto; text-align: center; font-size: 12px; color: #64748B; padding-top: 8px; letter-spacing: 0.5px; }
     .page { display: none; flex-direction: column; flex: 1; animation: fadeIn 0.25s ease forwards; }
     .page.active { display: flex; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -44,14 +45,15 @@
     .modal-t { font-size: 18px; font-weight: 800; color: #0F172A; margin-bottom: 10px; }
     .modal-m { font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 20px; }
     .modal-b { width: 100%; height: 44px; background: var(--blue); color: #FFF; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .numpad { position: fixed; left: 0; right: 0; bottom: 0; background: #1E293B; padding: 10px 10px 16px; z-index: 800; transform: translateY(100%); transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 -6px 24px rgba(0,0,0,0.25); }
+    /* 佔螢幕 1/3 高度的精緻數字鍵盤 */
+    .numpad { position: fixed; left: 0; right: 0; bottom: 0; height: 33vh; min-height: 200px; max-height: 250px; background: #1E293B; padding: 8px 10px 10px; z-index: 800; transform: translateY(100%); transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 -6px 24px rgba(0,0,0,0.25); display: flex; }
     .numpad.show { transform: translateY(0); }
-    .numpad-grid { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .k-btn { height: 52px; border: none; border-radius: 10px; background: #334155; color: #FFFFFF; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 0 #0F172A; }
+    .numpad-grid { width: 100%; max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6px; }
+    .k-btn { height: 100%; border: none; border-radius: 9px; background: #334155; color: #FFFFFF; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 0 #0F172A; }
     .k-btn:active { transform: scale(0.95); background: #475569; }
-    .k-del { background: #475569; font-size: 18px; }
-    .k-confirm { background: #0284C7; color: #FFF; font-size: 18px; font-weight: 800; }
-    .k-cancel { background: #DC2626; color: #FFF; font-size: 18px; font-weight: 800; }
+    .k-del { background: #475569; font-size: 17px; }
+    .k-confirm { background: #0284C7; color: #FFF; font-size: 16px; font-weight: 800; }
+    .k-cancel { background: #DC2626; color: #FFF; font-size: 16px; font-weight: 800; }
     .k-zero { grid-column: span 2; }
   </style>
 </head>
@@ -60,14 +62,14 @@
     <div id="page-input" class="page active">
       <div class="top-bar">
         <button class="btn btn-lang" onclick="showAlert('多國語言包','目前為繁體中文版，後續確認功能無誤後將為您加入多國語言切換包！')" aria-label="語言切換">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </button>
         <button class="btn btn-clear" onclick="clearAll()">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
           清除
         </button>
         <button class="btn btn-calc" onclick="calculate()">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="8.01" y2="18"/><line x1="12" y1="18" x2="16" y2="18"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="8.01" y2="18"/><line x1="12" y1="18" x2="16" y2="18"/></svg>
           計算
         </button>
       </div>
@@ -89,6 +91,10 @@
         <div class="row"><span class="lbl">添加量 (%)</span><div class="inp empty" id="inputE" data-ph="0 ~ 100" data-val="">0 ~ 100</div></div>
         <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputF" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
       </div>
+      <button class="btn btn-exit" onclick="exitApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        關閉程式
+      </button>
       <div class="copy">© 版權所有：華利集團生產技術管理三處</div>
     </div>
     <div id="page-result" class="page">
@@ -113,11 +119,15 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         回輸入頁面
       </button>
+      <button class="btn btn-exit" onclick="exitApp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        關閉程式
+      </button>
       <div class="copy">© 版權所有：華利集團生產技術管理三處</div>
     </div>
   </div>
 
-  <!-- 專屬產線數字鍵盤 -->
+  <!-- 佔 1/3 螢幕高度的專屬產線數字鍵盤 -->
   <div class="numpad" id="numpad">
     <div class="numpad-grid">
       <button class="k-btn" onclick="kpKey('1')">1</button>
@@ -225,6 +235,20 @@
       ['inputA','inputB','inputC','inputD','inputE','inputF'].forEach(id => {
         renderField(document.getElementById(id), '', false);
       });
+      ['resG','resH','resI','resJ','resK'].forEach(id => {
+        document.getElementById(id).innerText = '0.0';
+      });
+    }
+    function exitApp() {
+      clearAll();
+      goBack();
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.exitApp();
+      } else if (navigator.app && navigator.app.exitApp) {
+        navigator.app.exitApp();
+      } else {
+        window.close();
+      }
     }
     function calculate() {
       closeNumpad();
@@ -268,5 +292,3 @@
   </script>
 </body>
 </html>
-
-
