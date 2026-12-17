@@ -31,14 +31,26 @@ jobs:
           npx cap init "大/小料計算器" "com.huali.ingredientcalc" --web-dir=www
           npx cap add android
 
-      - name: Apply Full-Bleed App Icon
+      - name: Apply Samsung Full-Bleed Icon
         run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          for dir in android/app/src/main/res/mipmap-*; do
-            cp app-icon.png "$dir/ic_launcher.png"
-            cp app-icon.png "$dir/ic_launcher_round.png"
-            cp app-icon.png "$dir/ic_launcher_foreground.png"
-          done
+          sudo apt-get update && sudo apt-get install -y python3-pil
+          python3 -c '
+          from PIL import Image
+          img = Image.open("app-icon.png").convert("RGBA")
+          bg_color = img.getpixel((10, 10))
+          base = img.resize((512, 512), Image.LANCZOS)
+          fg = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+          scaled = img.resize((360, 360), Image.LANCZOS)
+          fg.paste(scaled, (76, 76), scaled)
+          import glob, os
+          for d in glob.glob("android/app/src/main/res/mipmap-*dpi"):
+              base.save(os.path.join(d, "ic_launcher.png"))
+              base.save(os.path.join(d, "ic_launcher_round.png"))
+              fg.save(os.path.join(d, "ic_launcher_foreground.png"))
+          hex_bg = "#{:02x}{:02x}{:02x}".format(*bg_color[:3])
+          with open("android/app/src/main/res/values/ic_launcher_background.xml", "w") as f:
+              f.write(f"<resources><color name=\"ic_launcher_background\">{hex_bg}</color></resources>")
+          '
 
       - name: Build Debug APK
         run: |
