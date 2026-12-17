@@ -1,10 +1,10 @@
 <svg xmlns="http://w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#FFFFFF"/>
+   <rect width="512" height="512" fill="#FFFFFF"/>
   <polygon points="0,0 512,0 512,175 0,90" fill="#1D63B8"/>
   <polygon points="0,415 512,240 512,512 0,512" fill="#B59410"/>
   <polyline points="420,45 450,75 480,45" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="245" y="365" font-family="'Microsoft JhengHei', 'Noto Sans TC', sans-serif" font-size="340" font-weight="900" fill="#111111" text-anchor="middle">計</text>
-  <text x="68" y="360" font-family="'Arial', sans-serif" font-size="56" font-weight="900" fill="#111111" transform="rotate(-18 68,360)">S</text>
-  <text x="415" y="455" font-family="'Georgia', 'Times New Roman', serif" font-size="115" font-weight="bold" font-style="italic" fill="#FFFFFF" text-anchor="middle">M</text>
-  <text x="175" y="485" font-family="'Microsoft JhengHei', 'Noto Sans TC', sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">大 / 小料計算器</text>
+  <text x="245" y="365" font-family="sans-serif" font-size="340" font-weight="900" fill="#111111" text-anchor="middle">計</text>
+  <text x="68" y="360" font-family="sans-serif" font-size="56" font-weight="900" fill="#111111" transform="rotate(-18 68,360)">S</text>
+  <text x="415" y="455" font-family="serif" font-size="115" font-weight="bold" font-style="italic" fill="#FFFFFF" text-anchor="middle">M</text>
+  <text x="175" y="485" font-family="sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">大 / 小料計算器</text>
 </svg>
