@@ -6,9 +6,10 @@
   <title>大/小料計算器</title>
   <style>
     :root { --bg: #F2F4F8; --card: #FFFFFF; --text: #1E293B; --blue: #0047AB; --border: #E2E8F0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; }
-    .app { width: 100%; max-width: 480px; min-height: 100vh; padding: 16px 16px 28px; display: flex; flex-direction: column; }
+    .app { width: 100%; max-width: 480px; min-height: 100vh; padding: 16px 16px 28px; display: flex; flex-direction: column; transition: padding-bottom 0.25s; }
+    .app.kb-open { padding-bottom: 270px; }
     .top-bar { display: flex; gap: 10px; margin-bottom: 16px; }
     .btn { border: none; border-radius: 12px; font-size: 16px; font-weight: 700; color: #FFF; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.12s; }
     .btn:active { transform: scale(0.96); }
@@ -23,12 +24,13 @@
     .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .row:last-child { margin-bottom: 0; }
     .lbl { font-size: 15px; font-weight: 700; color: #334155; width: 38%; }
-    .inp { width: 62%; height: 44px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; font-size: 17px; font-weight: 700; color: #0F172A; outline: none; transition: 0.2s; }
+    .inp { width: 62%; height: 44px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; font-size: 18px; font-weight: 800; color: #0F172A; display: flex; align-items: center; cursor: pointer; transition: 0.2s; overflow: hidden; }
     .card:not(.card-m) .inp { background: #F8FAFC; }
-    .inp::placeholder { color: #94A3B8; font-weight: 500; font-size: 15px; }
-    .inp:focus { border-color: var(--blue); background: #FFF; box-shadow: 0 0 0 3px rgba(0,71,171,0.12); }
-    .inp:focus::placeholder { color: transparent; }
-    .res-box { width: 62%; height: 44px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 800; color: var(--blue); }
+    .inp.empty { color: #94A3B8; font-weight: 500; font-size: 15px; }
+    .inp.active-inp { border-color: var(--blue); background: #FFFFFF !important; box-shadow: 0 0 0 3px rgba(0,71,171,0.18); }
+    .inp.active-inp.empty { color: transparent; }
+    .dec-blue { color: rgb(0, 0, 255); font-weight: 800; }
+    .res-box { width: 62%; height: 44px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 800; color: #0F172A; }
     .card-m .res-box { color: #0F172A; border-color: rgba(234,179,8,0.4); }
     .unit { font-size: 13px; font-weight: 600; color: #94A3B8; }
     .btn-back { width: 100%; height: 52px; background: linear-gradient(135deg, #0052CC, #003A99); font-size: 17px; margin: 6px 0 18px; border-radius: 14px; }
@@ -42,10 +44,19 @@
     .modal-t { font-size: 18px; font-weight: 800; color: #0F172A; margin-bottom: 10px; }
     .modal-m { font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 20px; }
     .modal-b { width: 100%; height: 44px; background: var(--blue); color: #FFF; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .numpad { position: fixed; left: 0; right: 0; bottom: 0; background: #1E293B; padding: 10px 10px 16px; z-index: 800; transform: translateY(100%); transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 -6px 24px rgba(0,0,0,0.25); }
+    .numpad.show { transform: translateY(0); }
+    .numpad-grid { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .k-btn { height: 52px; border: none; border-radius: 10px; background: #334155; color: #FFFFFF; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 0 #0F172A; }
+    .k-btn:active { transform: scale(0.95); background: #475569; }
+    .k-del { background: #475569; font-size: 18px; }
+    .k-confirm { background: #0284C7; color: #FFF; font-size: 18px; font-weight: 800; }
+    .k-cancel { background: #DC2626; color: #FFF; font-size: 18px; font-weight: 800; }
+    .k-zero { grid-column: span 2; }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="app" id="appRoot">
     <div id="page-input" class="page active">
       <div class="top-bar">
         <button class="btn btn-lang" onclick="showAlert('多國語言包','目前為繁體中文版，後續確認功能無誤後將為您加入多國語言切換包！')" aria-label="語言切換">
@@ -62,21 +73,21 @@
       </div>
       <div class="card card-m">
         <div class="card-hd"><span class="bar"></span>M 料 / 標準料 <span class="req">(必填)</span></div>
-        <div class="row"><label class="lbl" for="inputA">ER (%)</label><input class="inp" id="inputA" type="number" inputmode="decimal" placeholder="0 ~ 300" /></div>
-        <div class="row"><label class="lbl" for="inputB">重量 (Kg)</label><input class="inp" id="inputB" type="number" inputmode="decimal" placeholder="0 ~ 500" /></div>
+        <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputA" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
+        <div class="row"><span class="lbl">重量 (Kg)</span><div class="inp empty" id="inputB" data-ph="0 ~ 500" data-val="">0 ~ 500</div></div>
       </div>
       <div class="card">
         <div class="card-hd"><span class="bar"></span>L 料 / 高發泡倍率料 <span class="req">(必填)</span></div>
-        <div class="row"><label class="lbl" for="inputC">ER (%)</label><input class="inp" id="inputC" type="number" inputmode="decimal" placeholder="0 ~ 300" /></div>
+        <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputC" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
       </div>
       <div class="card">
         <div class="card-hd"><span class="bar"></span>S 料 / 低發泡倍率料 <span class="req">(必填)</span></div>
-        <div class="row"><label class="lbl" for="inputD">ER (%)</label><input class="inp" id="inputD" type="number" inputmode="decimal" placeholder="0 ~ 300" /></div>
+        <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputD" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
       </div>
       <div class="card">
         <div class="card-hd"><span class="bar"></span>R 料 / 回收料 或 第3種ER料</div>
-        <div class="row"><label class="lbl" for="inputE">添加量 (%)</label><input class="inp" id="inputE" type="number" inputmode="decimal" placeholder="0 ~ 100" /></div>
-        <div class="row"><label class="lbl" for="inputF">ER (%)</label><input class="inp" id="inputF" type="number" inputmode="decimal" placeholder="0 ~ 300" /></div>
+        <div class="row"><span class="lbl">添加量 (%)</span><div class="inp empty" id="inputE" data-ph="0 ~ 100" data-val="">0 ~ 100</div></div>
+        <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputF" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
       </div>
       <div class="copy">© 版權所有：華利集團生產技術管理三處</div>
     </div>
@@ -105,6 +116,27 @@
       <div class="copy">© 版權所有：華利集團生產技術管理三處</div>
     </div>
   </div>
+
+  <!-- 專屬產線數字鍵盤 -->
+  <div class="numpad" id="numpad">
+    <div class="numpad-grid">
+      <button class="k-btn" onclick="kpKey('1')">1</button>
+      <button class="k-btn" onclick="kpKey('2')">2</button>
+      <button class="k-btn" onclick="kpKey('3')">3</button>
+      <button class="k-btn k-del" onclick="kpDel()">⌫</button>
+      <button class="k-btn" onclick="kpKey('4')">4</button>
+      <button class="k-btn" onclick="kpKey('5')">5</button>
+      <button class="k-btn" onclick="kpKey('6')">6</button>
+      <button class="k-btn k-confirm" onclick="kpConfirm()">確認</button>
+      <button class="k-btn" onclick="kpKey('7')">7</button>
+      <button class="k-btn" onclick="kpKey('8')">8</button>
+      <button class="k-btn" onclick="kpKey('9')">9</button>
+      <button class="k-btn k-cancel" onclick="kpCancel()">取消</button>
+      <button class="k-btn k-zero" onclick="kpKey('0')">0</button>
+      <button class="k-btn" onclick="kpKey('.')">.</button>
+    </div>
+  </div>
+
   <div id="customModal" class="modal-bg" onclick="closeModal()">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-t" id="modalTitle">提醒</div>
@@ -112,24 +144,100 @@
       <button class="modal-b" onclick="closeModal()">我知道了</button>
     </div>
   </div>
+
   <script>
+    let activeInput = null, backupVal = '', isFirstPress = false;
+    function formatBlueDecimal(val) {
+      if (!val) return '';
+      const dotIdx = val.indexOf('.');
+      if (dotIdx === -1) return val;
+      return `${val.slice(0, dotIdx)}<span class="dec-blue">${val.slice(dotIdx)}</span>`;
+    }
+    function renderField(el, val, highlightDecimal) {
+      el.dataset.val = val;
+      if (!val) {
+        el.classList.add('empty');
+        el.innerText = el.dataset.ph;
+      } else {
+        el.classList.remove('empty');
+        el.innerHTML = highlightDecimal ? formatBlueDecimal(val) : val;
+      }
+    }
+    document.querySelectorAll('.inp').forEach(el => {
+      el.addEventListener('click', e => {
+        e.stopPropagation();
+        if (activeInput) {
+          renderField(activeInput, activeInput.dataset.val, true);
+          activeInput.classList.remove('active-inp');
+        }
+        activeInput = el;
+        backupVal = el.dataset.val || '';
+        isFirstPress = true;
+        el.classList.add('active-inp');
+        renderField(el, backupVal, false);
+        document.getElementById('numpad').classList.add('show');
+        document.getElementById('appRoot').classList.add('kb-open');
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+      });
+    });
+    function kpKey(ch) {
+      if (!activeInput) return;
+      let cur = isFirstPress ? '' : (activeInput.dataset.val || '');
+      isFirstPress = false;
+      if (ch === '.') {
+        if (cur.includes('.')) return;
+        if (cur === '') cur = '0';
+      }
+      if (cur.length >= 7) return;
+      renderField(activeInput, cur + ch, false);
+    }
+    function kpDel() {
+      if (!activeInput) return;
+      isFirstPress = false;
+      const cur = activeInput.dataset.val || '';
+      renderField(activeInput, cur.slice(0, -1), false);
+    }
+    function kpConfirm() {
+      if (!activeInput) return;
+      let cur = activeInput.dataset.val || '';
+      if (cur.endsWith('.')) cur = cur.slice(0, -1);
+      renderField(activeInput, cur, true);
+      closeNumpad();
+    }
+    function kpCancel() {
+      if (activeInput) renderField(activeInput, backupVal, true);
+      closeNumpad();
+    }
+    function closeNumpad() {
+      if (activeInput) { activeInput.classList.remove('active-inp'); activeInput = null; }
+      document.getElementById('numpad').classList.remove('show');
+      document.getElementById('appRoot').classList.remove('kb-open');
+    }
     function showAlert(t, m) {
+      closeNumpad();
       document.getElementById('modalTitle').innerText = t;
       document.getElementById('modalMsg').innerText = m;
       document.getElementById('customModal').classList.add('show');
     }
     function closeModal() { document.getElementById('customModal').classList.remove('show'); }
-    function clearAll() { ['inputA','inputB','inputC','inputD','inputE','inputF'].forEach(id => document.getElementById(id).value = ''); }
+    function clearAll() {
+      closeNumpad();
+      ['inputA','inputB','inputC','inputD','inputE','inputF'].forEach(id => {
+        renderField(document.getElementById(id), '', false);
+      });
+    }
     function calculate() {
-      const rA = document.getElementById('inputA').value.trim();
-      const rB = document.getElementById('inputB').value.trim();
-      const rC = document.getElementById('inputC').value.trim();
-      const rD = document.getElementById('inputD').value.trim();
-      const rE = document.getElementById('inputE').value.trim();
-      const rF = document.getElementById('inputF').value.trim();
+      closeNumpad();
+      const rA = (document.getElementById('inputA').dataset.val || '').trim();
+      const rB = (document.getElementById('inputB').dataset.val || '').trim();
+      const rC = (document.getElementById('inputC').dataset.val || '').trim();
+      const rD = (document.getElementById('inputD').dataset.val || '').trim();
+      const rE = (document.getElementById('inputE').dataset.val || '').trim();
+      const rF = (document.getElementById('inputF').dataset.val || '').trim();
       if (!rA || !rB || !rC || !rD) return showAlert('缺少必填數值', '請完整填寫 M 料、L 料 與 S 料的必填欄位！');
       const A = parseFloat(rA), B = parseFloat(rB), C = parseFloat(rC), D = parseFloat(rD);
       const E = rE === '' ? 0 : parseFloat(rE), F = rF === '' ? 0 : parseFloat(rF);
+      if (isNaN(A) || isNaN(B) || isNaN(C) || isNaN(D) || isNaN(E) || isNaN(F)) return showAlert('格式錯誤', '請輸入正確的數字！');
       if (A < 0 || A > 300 || C < 0 || C > 300 || D < 0 || D > 300 || F < 0 || F > 300) return showAlert('數值超出範圍', 'ER (%) 必須介於 0 ~ 300 之間，請重新確認。');
       if (B <= 0 || B > 500) return showAlert('數值超出範圍', 'M 料重量 (Kg) 必須大於 0 且不超過 500。');
       if (E < 0 || E > 100) return showAlert('數值超出範圍', 'R 料添加量 (%) 必須介於 0 ~ 100 之間。');
@@ -139,15 +247,15 @@
       const J = B - I - (E * B) / 100;
       const K = (E * B) / 100;
       if (I < -0.01 || J < -0.01 || K < -0.01) return showAlert('無法調配此目標倍率', '計算結果出現負數！代表目前的 L 料、S 料與 R 料倍率組合，無法調配出您設定的 M 料目標 ER (%)，請檢查輸入數值。');
-      const fmt = n => Math.max(0, n).toFixed(1);
-      document.getElementById('resG').innerText = fmt(A);
-      document.getElementById('resH').innerText = fmt(B);
-      document.getElementById('resI').innerText = fmt(I);
-      document.getElementById('resJ').innerText = fmt(J);
-      document.getElementById('resK').innerText = fmt(K);
-      document.getElementById('titleL').innerText = `L 料 / ${fmt(C)} % ER`;
-      document.getElementById('titleS').innerText = `S 料 / ${fmt(D)} % ER`;
-      document.getElementById('titleR').innerText = E > 0 ? `R 料 / ${fmt(F)} % ER` : `R 料 / -- % ER`;
+      const fmt = n => formatBlueDecimal(Math.max(0, n).toFixed(1));
+      document.getElementById('resG').innerHTML = fmt(A);
+      document.getElementById('resH').innerHTML = fmt(B);
+      document.getElementById('resI').innerHTML = fmt(I);
+      document.getElementById('resJ').innerHTML = fmt(J);
+      document.getElementById('resK').innerHTML = fmt(K);
+      document.getElementById('titleL').innerText = `L 料 / ${Math.max(0, C).toFixed(1)} % ER`;
+      document.getElementById('titleS').innerText = `S 料 / ${Math.max(0, D).toFixed(1)} % ER`;
+      document.getElementById('titleR').innerText = E > 0 ? `R 料 / ${Math.max(0, F).toFixed(1)} % ER` : `R 料 / -- % ER`;
       document.getElementById('page-input').classList.remove('active');
       document.getElementById('page-result').classList.add('active');
       window.scrollTo(0, 0);
@@ -160,3 +268,5 @@
   </script>
 </body>
 </html>
+
+
