@@ -31,13 +31,16 @@ jobs:
           npx cap init "大/小料計算器" "com.huali.ingredientcalc" --web-dir=www
           npx cap add android
 
-      - name: Apply Full-Bleed App Icon
+      - name: Apply Samsung Full-Bleed Icon
         run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          for dir in android/app/src/main/res/mipmap-*; do
-            cp app-icon.png "$dir/ic_launcher.png"
-            cp app-icon.png "$dir/ic_launcher_round.png"
+          sudo apt-get update && sudo apt-get install -y python3-pil
+          python3 -c "from PIL import Image; img = Image.open('app-icon.png').convert('RGBA'); w, h = img.size; m = int(min(w, h) * 0.16); bleed = img.crop((m, m, w - m, h - m)).resize((512, 512), Image.LANCZOS); bleed.save('icon-bleed.png')"
+          for dir in android/app/src/main/res/mipmap-*dpi; do
+            cp icon-bleed.png "$dir/ic_launcher.png"
+            cp icon-bleed.png "$dir/ic_launcher_round.png"
+            cp icon-bleed.png "$dir/ic_launcher_foreground.png"
           done
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#1D63B8</color>\n</resources>\n' > android/app/src/main/res/values/ic_launcher_background.xml
 
       - name: Build Debug APK
         run: |
