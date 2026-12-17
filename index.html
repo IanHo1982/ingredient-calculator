@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>大/小料計算器</title>
+  <title>Ingredient Calculator</title>
   <style>
     :root { --bg: #F2F4F8; --card: #FFFFFF; --text: #1E293B; --blue: #0047AB; --border: #E2E8F0; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -18,42 +18,44 @@
     .btn-calc { flex: 1.25; background: linear-gradient(135deg, #22C55E, #15803D); }
     .card { background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.06); border: 1px solid rgba(255,255,255,0.8); }
     .card-m { background: linear-gradient(135deg, #FFFBEB 0%, #FEF08A 55%, #FDE047 100%); border: 1px solid #FDE047; }
-    .card-hd { display: flex; align-items: center; margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #0F172A; }
+    .card-hd { display: flex; align-items: center; margin-bottom: 12px; font-size: 15.5px; font-weight: 800; color: #0F172A; line-height: 1.3; }
     .bar { width: 4px; height: 17px; background: var(--blue); border-radius: 4px; margin-right: 9px; flex-shrink: 0; }
-    .req { color: #DC2626; font-size: 13px; font-weight: 700; margin-left: 6px; }
+    .req { color: #DC2626; font-size: 12.5px; font-weight: 700; margin-left: 5px; white-space: nowrap; }
     .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .row:last-child { margin-bottom: 0; }
-    .lbl { font-size: 15px; font-weight: 700; color: #334155; width: 38%; }
-    .inp { width: 62%; height: 42px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; font-size: 18px; font-weight: 800; color: #0F172A; display: flex; align-items: center; cursor: pointer; transition: 0.2s; overflow: hidden; }
+    .lbl { font-size: 14.5px; font-weight: 700; color: #334155; width: 40%; }
+    .inp { width: 60%; height: 42px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; font-size: 18px; font-weight: 800; color: #0F172A; display: flex; align-items: center; cursor: pointer; transition: 0.2s; overflow: hidden; }
     .card:not(.card-m) .inp { background: #F8FAFC; }
     .inp.empty { color: #94A3B8; font-weight: 500; font-size: 15px; }
     .inp.active-inp { border-color: var(--blue); background: #FFFFFF !important; box-shadow: 0 0 0 3px rgba(0,71,171,0.18); }
     .inp.active-inp.empty { color: transparent; }
     .dec-blue { color: rgb(0, 0, 255); font-weight: 800; }
-    .res-box { width: 62%; height: 42px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 800; color: #0F172A; }
+    .res-box { width: 60%; height: 42px; background: #FFF; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 800; color: #0F172A; }
     .card-m .res-box { color: #0F172A; border-color: rgba(234,179,8,0.4); }
     .unit { font-size: 13px; font-weight: 600; color: #94A3B8; }
-    .btn-back { width: 100%; height: 50px; background: linear-gradient(135deg, #0052CC, #003A99); font-size: 17px; margin: 4px 0 10px; border-radius: 14px; }
-    .btn-exit { width: 100%; height: 50px; background: linear-gradient(135deg, #EF4444, #B91C1C); font-size: 17px; margin: 4px 0 14px; border-radius: 14px; }
-    .copy { margin-top: auto; text-align: center; font-size: 12px; color: #64748B; padding-top: 8px; letter-spacing: 0.5px; }
+    .btn-back { width: 100%; height: 50px; background: linear-gradient(135deg, #0052CC, #003A99); font-size: 16.5px; margin: 4px 0 10px; border-radius: 14px; }
+    .btn-exit { width: 100%; height: 50px; background: linear-gradient(135deg, #EF4444, #B91C1C); font-size: 16.5px; margin: 4px 0 14px; border-radius: 14px; }
+    .copy { margin-top: auto; text-align: center; font-size: 11.5px; color: #64748B; padding-top: 8px; letter-spacing: 0.3px; }
     .page { display: none; flex-direction: column; flex: 1; animation: fadeIn 0.25s ease forwards; }
     .page.active { display: flex; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; backdrop-filter: blur(2px); }
     .modal-bg.show { display: flex; }
-    .modal { background: #FFF; border-radius: 20px; padding: 24px 20px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
-    .modal-t { font-size: 18px; font-weight: 800; color: #0F172A; margin-bottom: 10px; }
-    .modal-m { font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 20px; }
+    .modal { background: #FFF; border-radius: 20px; padding: 22px 20px; width: 100%; max-width: 340px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .modal-t { font-size: 18px; font-weight: 800; color: #0F172A; margin-bottom: 12px; }
+    .modal-m { font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 18px; }
     .modal-b { width: 100%; height: 44px; background: var(--blue); color: #FFF; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    /* 佔螢幕 1/3 高度的精緻數字鍵盤 */
+    .lang-opt { width: 100%; height: 46px; margin-bottom: 10px; border: 1.5px solid #E2E8F0; border-radius: 12px; background: #F8FAFC; color: #0F172A; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.15s; }
+    .lang-opt.selected { border-color: var(--blue); background: #EFF6FF; color: var(--blue); }
+    .lang-opt:active { transform: scale(0.97); }
     .numpad { position: fixed; left: 0; right: 0; bottom: 0; height: 33vh; min-height: 190px; max-height: 240px; background: #1E293B; padding: 8px 10px 10px; z-index: 800; transform: translateY(100%); transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 -6px 24px rgba(0,0,0,0.25); display: flex; }
     .numpad.show { transform: translateY(0); }
     .numpad-grid { width: 100%; max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6px; }
     .k-btn { height: 100%; border: none; border-radius: 9px; background: #334155; color: #FFFFFF; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 0 #0F172A; }
     .k-btn:active { transform: scale(0.95); background: #475569; }
     .k-del { background: #475569; font-size: 17px; }
-    .k-confirm { background: #0284C7; color: #FFF; font-size: 16px; font-weight: 800; }
-    .k-cancel { background: #DC2626; color: #FFF; font-size: 16px; font-weight: 800; }
+    .k-confirm { background: #0284C7; color: #FFF; font-size: 15px; font-weight: 800; }
+    .k-cancel { background: #DC2626; color: #FFF; font-size: 15px; font-weight: 800; }
     .k-zero { grid-column: span 2; }
   </style>
 </head>
@@ -61,73 +63,73 @@
   <div class="app" id="appRoot">
     <div id="page-input" class="page active">
       <div class="top-bar">
-        <button class="btn btn-lang" onclick="showAlert('多國語言包','目前為繁體中文版，後續確認功能無誤後將為您加入多國語言切換包！')" aria-label="語言切換">
+        <button class="btn btn-lang" onclick="openLangModal()" aria-label="Language">
           <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </button>
         <button class="btn btn-clear" onclick="clearAll()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
-          清除
+          <span id="txtClear">Clear</span>
         </button>
         <button class="btn btn-calc" onclick="calculate()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="8.01" y2="18"/><line x1="12" y1="18" x2="16" y2="18"/></svg>
-          計算
+          <span id="txtCalc">Calculate</span>
         </button>
       </div>
       <div class="card card-m">
-        <div class="card-hd"><span class="bar"></span>M 料 / 標準料 <span class="req">(必填)</span></div>
+        <div class="card-hd"><span class="bar"></span><span id="hdM">M Material / Standard</span><span class="req" id="reqM">(Required)</span></div>
         <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputA" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
-        <div class="row"><span class="lbl">重量 (Kg)</span><div class="inp empty" id="inputB" data-ph="0 ~ 500" data-val="">0 ~ 500</div></div>
+        <div class="row"><span class="lbl" id="lblWtM">Weight (Kg)</span><div class="inp empty" id="inputB" data-ph="0 ~ 500" data-val="">0 ~ 500</div></div>
       </div>
       <div class="card">
-        <div class="card-hd"><span class="bar"></span>L 料 / 高發泡倍率料 <span class="req">(必填)</span></div>
+        <div class="card-hd"><span class="bar"></span><span id="hdL">L Material / High ER</span><span class="req" id="reqL">(Required)</span></div>
         <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputC" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
       </div>
       <div class="card">
-        <div class="card-hd"><span class="bar"></span>S 料 / 低發泡倍率料 <span class="req">(必填)</span></div>
+        <div class="card-hd"><span class="bar"></span><span id="hdS">S Material / Low ER</span><span class="req" id="reqS">(Required)</span></div>
         <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputD" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
       </div>
       <div class="card">
-        <div class="card-hd"><span class="bar"></span>R 料 / 回收料 或 第3種ER料</div>
-        <div class="row"><span class="lbl">添加量 (%)</span><div class="inp empty" id="inputE" data-ph="0 ~ 100" data-val="">0 ~ 100</div></div>
+        <div class="card-hd"><span class="bar"></span><span id="hdR">R Material / Recycle or 3rd ER</span></div>
+        <div class="row"><span class="lbl" id="lblRatioR">Ratio (%)</span><div class="inp empty" id="inputE" data-ph="0 ~ 100" data-val="">0 ~ 100</div></div>
         <div class="row"><span class="lbl">ER (%)</span><div class="inp empty" id="inputF" data-ph="0 ~ 300" data-val="">0 ~ 300</div></div>
       </div>
       <button class="btn btn-exit" onclick="exitApp()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-        關閉程式
+        <span id="txtExit1">Close App</span>
       </button>
-      <div class="copy">© 版權所有：華利集團生產技術管理三處</div>
+      <div class="copy" id="copy1">&copy; Copyright: Huali Group Production Tech Dept. III</div>
     </div>
+
     <div id="page-result" class="page">
       <div class="card card-m">
-        <div class="card-hd"><span class="bar"></span>M 料 / 標準料</div>
+        <div class="card-hd"><span class="bar"></span><span id="resHdM">M Material / Standard</span></div>
         <div class="row"><span class="lbl">ER (%)</span><div class="res-box"><span id="resG">0.0</span><span class="unit">%</span></div></div>
-        <div class="row"><span class="lbl">重量 (Kg)</span><div class="res-box"><span id="resH">0.0</span><span class="unit">Kg</span></div></div>
+        <div class="row"><span class="lbl" id="resLblWtM">Weight (Kg)</span><div class="res-box"><span id="resH">0.0</span><span class="unit">Kg</span></div></div>
       </div>
       <div class="card">
-        <div class="card-hd"><span class="bar"></span><span id="titleL">L 料 / -- % ER</span></div>
-        <div class="row"><span class="lbl">重量 (Kg)</span><div class="res-box"><span id="resI">0.0</span><span class="unit">Kg</span></div></div>
+        <div class="card-hd"><span class="bar"></span><span id="titleL">L Material / -- % ER</span></div>
+        <div class="row"><span class="lbl" id="resLblWtL">Weight (Kg)</span><div class="res-box"><span id="resI">0.0</span><span class="unit">Kg</span></div></div>
       </div>
       <div class="card">
-        <div class="card-hd"><span class="bar"></span><span id="titleS">S 料 / -- % ER</span></div>
-        <div class="row"><span class="lbl">重量 (Kg)</span><div class="res-box"><span id="resJ">0.0</span><span class="unit">Kg</span></div></div>
+        <div class="card-hd"><span class="bar"></span><span id="titleS">S Material / -- % ER</span></div>
+        <div class="row"><span class="lbl" id="resLblWtS">Weight (Kg)</span><div class="res-box"><span id="resJ">0.0</span><span class="unit">Kg</span></div></div>
       </div>
       <div class="card">
-        <div class="card-hd"><span class="bar"></span><span id="titleR">R 料 / -- % ER</span></div>
-        <div class="row"><span class="lbl">重量 (Kg)</span><div class="res-box"><span id="resK">0.0</span><span class="unit">Kg</span></div></div>
+        <div class="card-hd"><span class="bar"></span><span id="titleR">R Material / -- % ER</span></div>
+        <div class="row"><span class="lbl" id="resLblWtR">Weight (Kg)</span><div class="res-box"><span id="resK">0.0</span><span class="unit">Kg</span></div></div>
       </div>
       <button class="btn btn-back" onclick="goBack()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        回輸入頁面
+        <span id="txtBack">Back to Input</span>
       </button>
       <button class="btn btn-exit" onclick="exitApp()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-        關閉程式
+        <span id="txtExit2">Close App</span>
       </button>
-      <div class="copy">© 版權所有：華利集團生產技術管理三處</div>
+      <div class="copy" id="copy2">&copy; Copyright: Huali Group Production Tech Dept. III</div>
     </div>
   </div>
 
-  <!-- 佔 1/3 螢幕高度的專屬產線數字鍵盤 -->
   <div class="numpad" id="numpad">
     <div class="numpad-grid">
       <button class="k-btn" onclick="kpKey('1')">1</button>
@@ -137,54 +139,167 @@
       <button class="k-btn" onclick="kpKey('4')">4</button>
       <button class="k-btn" onclick="kpKey('5')">5</button>
       <button class="k-btn" onclick="kpKey('6')">6</button>
-      <button class="k-btn k-confirm" onclick="kpConfirm()">確認</button>
+      <button class="k-btn k-confirm" id="kpOkBtn" onclick="kpConfirm()">Confirm</button>
       <button class="k-btn" onclick="kpKey('7')">7</button>
       <button class="k-btn" onclick="kpKey('8')">8</button>
       <button class="k-btn" onclick="kpKey('9')">9</button>
-      <button class="k-btn k-cancel" onclick="kpCancel()">取消</button>
+      <button class="k-btn k-cancel" id="kpCancelBtn" onclick="kpCancel()">Cancel</button>
       <button class="k-btn k-zero" onclick="kpKey('0')">0</button>
       <button class="k-btn" onclick="kpKey('.')">.</button>
+    </div>
+  </div>
+  <div id="langModal" class="modal-bg" onclick="closeLangModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-t">LANGUAGE</div>
+      <button class="lang-opt" data-lang="en" onclick="setLang('en')">ENGLISH</button>
+      <button class="lang-opt" data-lang="zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+      <button class="lang-opt" data-lang="zh-CN" onclick="setLang('zh-CN')">简体中文</button>
+      <button class="lang-opt" data-lang="vi" onclick="setLang('vi')">TIẾNG VIỆT</button>
+      <button class="lang-opt" data-lang="id" onclick="setLang('id')">BAHASA INDONESIA</button>
     </div>
   </div>
 
   <div id="customModal" class="modal-bg" onclick="closeModal()">
     <div class="modal" onclick="event.stopPropagation()">
-      <div class="modal-t" id="modalTitle">提醒</div>
+      <div class="modal-t" id="modalTitle">Notice</div>
       <div class="modal-m" id="modalMsg"></div>
-      <button class="modal-b" onclick="closeModal()">我知道了</button>
+      <button class="modal-b" id="modalOkBtn" onclick="closeModal()">OK</button>
     </div>
   </div>
 
   <script>
+    const I18N = {
+      'en': {
+        clear: 'Clear', calc: 'Calculate', hdM: 'M Material / Standard', req: '(Required)', wt: 'Weight (Kg)',
+        hdL: 'L Material / High ER', hdS: 'S Material / Low ER', hdR: 'R Material / Recycle or 3rd ER', ratio: 'Ratio (%)',
+        back: 'Back to Input', exit: 'Close App', confirm: 'Confirm', cancel: 'Cancel', ok: 'OK',
+        copy: '© Copyright: Huali Group Production Tech Dept. III', resL: 'L Material', resS: 'S Material', resR: 'R Material',
+        errMissTitle: 'Missing Required Values', errMissMsg: 'Please fill in all required fields for M, L, and S materials!',
+        errFmtTitle: 'Invalid Format', errFmtMsg: 'Please enter valid numbers!',
+        errErTitle: 'Value Out of Range', errErMsg: 'ER (%) must be between 0 ~ 300.',
+        errWtTitle: 'Value Out of Range', errWtMsg: 'M Material Weight (Kg) must be > 0 and <= 500.',
+        errRatTitle: 'Value Out of Range', errRatMsg: 'R Material Ratio (%) must be between 0 ~ 100.',
+        errRErTitle: 'Missing R Material ER', errRErMsg: 'Please enter ER (%) for R Material.',
+        errSameTitle: 'ER Conflict', errSameMsg: 'L and S Material ER (%) cannot be identical.',
+        errNegTitle: 'Cannot Achieve Target ER', errNegMsg: 'Negative weight calculated! Please check L, S, and R material ER (%) values.'
+      },
+      'zh-TW': {
+        clear: '清除', calc: '計算', hdM: 'M 料 / 標準料', req: '(必填)', wt: '重量 (Kg)',
+        hdL: 'L 料 / 高發泡倍率料', hdS: 'S 料 / 低發泡倍率料', hdR: 'R 料 / 回收料 或 第3種ER料', ratio: '添加量 (%)',
+        back: '回輸入頁面', exit: '關閉程式', confirm: '確認', cancel: '取消', ok: '我知道了',
+        copy: '© 版權所有：華利集團生產技術管理三處', resL: 'L 料', resS: 'S 料', resR: 'R 料',
+        errMissTitle: '缺少必填數值', errMissMsg: '請完整填寫 M 料、L 料 與 S 料的必填欄位！',
+        errFmtTitle: '格式錯誤', errFmtMsg: '請輸入正確的數字！',
+        errErTitle: '數值超出範圍', errErMsg: 'ER (%) 必須介於 0 ~ 300 之間，請重新確認。',
+        errWtTitle: '數值超出範圍', errWtMsg: 'M 料重量 (Kg) 必須大於 0 且不超過 500。',
+        errRatTitle: '數值超出範圍', errRatMsg: 'R 料添加量 (%) 必須介於 0 ~ 100 之間。',
+        errRErTitle: '缺少 R 料倍率', errRErMsg: '您輸入了 R 料添加量，請一併填寫 R 料的 ER (%)。',
+        errSameTitle: '倍率衝突', errSameMsg: 'L 料與 S 料的 ER (%) 不能完全相同，否則無法計算比例。',
+        errNegTitle: '無法調配此目標倍率', errNegMsg: '計算結果出現負數！代表目前的 L 料、S 料與 R 料倍率組合，無法調配出目標 ER (%)。'
+      },
+      'zh-CN': {
+        clear: '清除', calc: '计算', hdM: 'M 料 / 标准料', req: '(必填)', wt: '重量 (Kg)',
+        hdL: 'L 料 / 高发泡倍率料', hdS: 'S 料 / 低发泡倍率料', hdR: 'R 料 / 回收料 或 第3种ER料', ratio: '添加量 (%)',
+        back: '回输入页面', exit: '关闭程序', confirm: '确认', cancel: '取消', ok: '我知道了',
+        copy: '© 版权所有：华利集团生产技术管理三处', resL: 'L 料', resS: 'S 料', resR: 'R 料',
+        errMissTitle: '缺少必填数值', errMissMsg: '请完整填写 M 料、L 料 与 S 料的必填栏位！',
+        errFmtTitle: '格式错误', errFmtMsg: '请输入正确的数字！',
+        errErTitle: '数值超出范围', errErMsg: 'ER (%) 必须介于 0 ~ 300 之间，请重新确认。',
+        errWtTitle: '数值超出范围', errWtMsg: 'M 料重量 (Kg) 必须大于 0 且不超过 500。',
+        errRatTitle: '数值超出范围', errRatMsg: 'R 料添加量 (%) 必须介于 0 ~ 100 之间。',
+        errRErTitle: '缺少 R 料倍率', errRErMsg: '您输入了 R 料添加量，请一并填写 R 料的 ER (%)。',
+        errSameTitle: '倍率冲突', errSameMsg: 'L 料与 S 料的 ER (%) 不能完全相同，否则无法计算比例。',
+        errNegTitle: '无法调配此目标倍率', errNegMsg: '计算结果出现负数！代表目前的 L 料、S 料与 R 料倍率组合，无法调配出目标 ER (%)。'
+      }
+    };
+    I18N['vi'] = {
+      clear: 'Xóa', calc: 'Tính toán', hdM: 'Vật liệu M / Chuẩn', req: '(Bắt buộc)', wt: 'Trọng lượng (Kg)',
+      hdL: 'Vật liệu L / Hệ số nở cao', hdS: 'Vật liệu S / Hệ số nở thấp', hdR: 'Vật liệu R / Tái chế hoặc ER thứ 3', ratio: 'Tỷ lệ (%)',
+      back: 'Quay lại nhập', exit: 'Đóng ứng dụng', confirm: 'Xác nhận', cancel: 'Hủy', ok: 'Đã hiểu',
+      copy: '© Bản quyền: Ban Quản lý Kỹ thuật Sản xuất III - Tập đoàn Huali', resL: 'Vật liệu L', resS: 'Vật liệu S', resR: 'Vật liệu R',
+      errMissTitle: 'Thiếu dữ liệu bắt buộc', errMissMsg: 'Vui lòng nhập đầy đủ các mục bắt buộc cho vật liệu M, L và S!',
+      errFmtTitle: 'Sai định dạng', errFmtMsg: 'Vui lòng nhập số hợp lệ!',
+      errErTitle: 'Ngoài phạm vi', errErMsg: 'ER (%) phải nằm trong khoảng 0 ~ 300.',
+      errWtTitle: 'Ngoài phạm vi', errWtMsg: 'Trọng lượng vật liệu M (Kg) phải > 0 và <= 500.',
+      errRatTitle: 'Ngoài phạm vi', errRatMsg: 'Tỷ lệ vật liệu R (%) phải nằm trong khoảng 0 ~ 100.',
+      errRErTitle: 'Thiếu ER vật liệu R', errRErMsg: 'Bạn đã nhập tỷ lệ vật liệu R, vui lòng nhập thêm ER (%).',
+      errSameTitle: 'Trùng hệ số ER', errSameMsg: 'ER (%) của vật liệu L và S không được giống nhau.',
+      errNegTitle: 'Không thể pha trộn', errNegMsg: 'Kết quả tính ra số âm! Vui lòng kiểm tra lại hệ số ER (%) của L, S và R.'
+    };
+    I18N['id'] = {
+      clear: 'Hapus', calc: 'Hitung', hdM: 'Bahan M / Standar', req: '(Wajib)', wt: 'Berat (Kg)',
+      hdL: 'Bahan L / ER Tinggi', hdS: 'Bahan S / ER Rendah', hdR: 'Bahan R / Daur Ulang / ER ke-3', ratio: 'Rasio (%)',
+      back: 'Kembali ke Input', exit: 'Tutup Aplikasi', confirm: 'Konfirmasi', cancel: 'Batal', ok: 'Mengerti',
+      copy: '© Hak Cipta: Dept. Manajemen Teknis Produksi III Grup Huali', resL: 'Bahan L', resS: 'Bahan S', resR: 'Bahan R',
+      errMissTitle: 'Data Wajib Kurang', errMissMsg: 'Harap isi semua kolom wajib untuk Bahan M, L, dan S!',
+      errFmtTitle: 'Format Salah', errFmtMsg: 'Harap masukkan angka yang benar!',
+      errErTitle: 'Di Luar Batas', errErMsg: 'ER (%) harus antara 0 ~ 300.',
+      errWtTitle: 'Di Luar Batas', errWtMsg: 'Berat Bahan M (Kg) harus > 0 dan <= 500.',
+      errRatTitle: 'Di Luar Batas', errRatMsg: 'Rasio Bahan R (%) harus antara 0 ~ 100.',
+      errRErTitle: 'ER Bahan R Kurang', errRErMsg: 'Harap isi juga nilai ER (%) untuk Bahan R.',
+      errSameTitle: 'Konflik ER', errSameMsg: 'Nilai ER (%) Bahan L dan S tidak boleh sama persis.',
+      errNegTitle: 'Target ER Tidak Tercapai', errNegMsg: 'Hasil perhitungan minus! Periksa kembali nilai ER (%) Bahan L, S, dan R.'
+    };
+
+    let curLang = localStorage.getItem('app_lang') || 'en';
+    if (!I18N[curLang]) curLang = 'en';
+    let lastC = null, lastD = null, lastE = 0, lastF = 0;
+
+    function applyLang() {
+      const t = I18N[curLang];
+      document.getElementById('txtClear').innerText = t.clear;
+      document.getElementById('txtCalc').innerText = t.calc;
+      document.getElementById('hdM').innerText = t.hdM;
+      document.getElementById('reqM').innerText = t.req;
+      document.getElementById('lblWtM').innerText = t.wt;
+      document.getElementById('hdL').innerText = t.hdL;
+      document.getElementById('reqL').innerText = t.req;
+      document.getElementById('hdS').innerText = t.hdS;
+      document.getElementById('reqS').innerText = t.req;
+      document.getElementById('hdR').innerText = t.hdR;
+      document.getElementById('lblRatioR').innerText = t.ratio;
+      document.getElementById('txtExit1').innerText = t.exit;
+      document.getElementById('copy1').innerText = t.copy;
+      document.getElementById('resHdM').innerText = t.hdM;
+      document.getElementById('resLblWtM').innerText = t.wt;
+      document.getElementById('resLblWtL').innerText = t.wt;
+      document.getElementById('resLblWtS').innerText = t.wt;
+      document.getElementById('resLblWtR').innerText = t.wt;
+      document.getElementById('txtBack').innerText = t.back;
+      document.getElementById('txtExit2').innerText = t.exit;
+      document.getElementById('copy2').innerText = t.copy;
+      document.getElementById('kpOkBtn').innerText = t.confirm;
+      document.getElementById('kpCancelBtn').innerText = t.cancel;
+      document.getElementById('modalOkBtn').innerText = t.ok;
+      updateResultHeaders();
+      document.querySelectorAll('.lang-opt').forEach(btn => btn.classList.toggle('selected', btn.dataset.lang === curLang));
+    }
+    function updateResultHeaders() {
+      const t = I18N[curLang];
+      document.getElementById('titleL').innerText = `${t.resL} / ${lastC !== null ? Math.max(0, lastC).toFixed(1) : '--'} % ER`;
+      document.getElementById('titleS').innerText = `${t.resS} / ${lastD !== null ? Math.max(0, lastD).toFixed(1) : '--'} % ER`;
+      document.getElementById('titleR').innerText = `${t.resR} / ${lastE > 0 ? Math.max(0, lastF).toFixed(1) : '--'} % ER`;
+    }
+    function openLangModal() { closeNumpad(); document.getElementById('langModal').classList.add('show'); }
+    function closeLangModal() { document.getElementById('langModal').classList.remove('show'); }
+    function setLang(code) { curLang = code; localStorage.setItem('app_lang', code); applyLang(); closeLangModal(); }
     let activeInput = null, backupVal = '', isFirstPress = false;
     function formatBlueDecimal(val) {
       if (!val) return '';
       const dotIdx = val.indexOf('.');
-      if (dotIdx === -1) return val;
-      return `${val.slice(0, dotIdx)}<span class="dec-blue">${val.slice(dotIdx)}</span>`;
+      return dotIdx === -1 ? val : `${val.slice(0, dotIdx)}<span class="dec-blue">${val.slice(dotIdx)}</span>`;
     }
     function renderField(el, val, highlightDecimal) {
       el.dataset.val = val;
-      if (!val) {
-        el.classList.add('empty');
-        el.innerText = el.dataset.ph;
-      } else {
-        el.classList.remove('empty');
-        el.innerHTML = highlightDecimal ? formatBlueDecimal(val) : val;
-      }
+      if (!val) { el.classList.add('empty'); el.innerText = el.dataset.ph; }
+      else { el.classList.remove('empty'); el.innerHTML = highlightDecimal ? formatBlueDecimal(val) : val; }
     }
     document.querySelectorAll('.inp').forEach(el => {
       el.addEventListener('click', e => {
         e.stopPropagation();
-        if (activeInput) {
-          renderField(activeInput, activeInput.dataset.val, true);
-          activeInput.classList.remove('active-inp');
-        }
-        activeInput = el;
-        backupVal = el.dataset.val || '';
-        isFirstPress = true;
-        el.classList.add('active-inp');
-        renderField(el, backupVal, false);
+        if (activeInput) { renderField(activeInput, activeInput.dataset.val, true); activeInput.classList.remove('active-inp'); }
+        activeInput = el; backupVal = el.dataset.val || ''; isFirstPress = true;
+        el.classList.add('active-inp'); renderField(el, backupVal, false);
         document.getElementById('numpad').classList.add('show');
         document.getElementById('appRoot').classList.add('kb-open');
         setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
@@ -194,18 +309,14 @@
       if (!activeInput) return;
       let cur = isFirstPress ? '' : (activeInput.dataset.val || '');
       isFirstPress = false;
-      if (ch === '.') {
-        if (cur.includes('.')) return;
-        if (cur === '') cur = '0';
-      }
+      if (ch === '.') { if (cur.includes('.')) return; if (cur === '') cur = '0'; }
       if (cur.length >= 7) return;
       renderField(activeInput, cur + ch, false);
     }
     function kpDel() {
       if (!activeInput) return;
       isFirstPress = false;
-      const cur = activeInput.dataset.val || '';
-      renderField(activeInput, cur.slice(0, -1), false);
+      renderField(activeInput, (activeInput.dataset.val || '').slice(0, -1), false);
     }
     function kpConfirm() {
       if (!activeInput) return;
@@ -214,10 +325,7 @@
       renderField(activeInput, cur, true);
       closeNumpad();
     }
-    function kpCancel() {
-      if (activeInput) renderField(activeInput, backupVal, true);
-      closeNumpad();
-    }
+    function kpCancel() { if (activeInput) renderField(activeInput, backupVal, true); closeNumpad(); }
     function closeNumpad() {
       if (activeInput) { activeInput.classList.remove('active-inp'); activeInput = null; }
       document.getElementById('numpad').classList.remove('show');
@@ -232,54 +340,47 @@
     function closeModal() { document.getElementById('customModal').classList.remove('show'); }
     function clearAll() {
       closeNumpad();
-      ['inputA','inputB','inputC','inputD','inputE','inputF'].forEach(id => {
-        renderField(document.getElementById(id), '', false);
-      });
-      ['resG','resH','resI','resJ','resK'].forEach(id => {
-        document.getElementById(id).innerText = '0.0';
-      });
+      lastC = null; lastD = null; lastE = 0; lastF = 0;
+      ['inputA','inputB','inputC','inputD','inputE','inputF'].forEach(id => renderField(document.getElementById(id), '', false));
+      ['resG','resH','resI','resJ','resK'].forEach(id => document.getElementById(id).innerText = '0.0');
+      updateResultHeaders();
     }
     function exitApp() {
-      clearAll();
-      goBack();
-      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
-        window.Capacitor.Plugins.App.exitApp();
-      } else if (navigator.app && navigator.app.exitApp) {
-        navigator.app.exitApp();
-      } else {
-        window.close();
-      }
+      clearAll(); goBack();
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) window.Capacitor.Plugins.App.exitApp();
+      else if (navigator.app && navigator.app.exitApp) navigator.app.exitApp();
+      else window.close();
     }
     function calculate() {
       closeNumpad();
+      const t = I18N[curLang];
       const rA = (document.getElementById('inputA').dataset.val || '').trim();
       const rB = (document.getElementById('inputB').dataset.val || '').trim();
       const rC = (document.getElementById('inputC').dataset.val || '').trim();
       const rD = (document.getElementById('inputD').dataset.val || '').trim();
       const rE = (document.getElementById('inputE').dataset.val || '').trim();
       const rF = (document.getElementById('inputF').dataset.val || '').trim();
-      if (!rA || !rB || !rC || !rD) return showAlert('缺少必填數值', '請完整填寫 M 料、L 料 與 S 料的必填欄位！');
+      if (!rA || !rB || !rC || !rD) return showAlert(t.errMissTitle, t.errMissMsg);
       const A = parseFloat(rA), B = parseFloat(rB), C = parseFloat(rC), D = parseFloat(rD);
       const E = rE === '' ? 0 : parseFloat(rE), F = rF === '' ? 0 : parseFloat(rF);
-      if (isNaN(A) || isNaN(B) || isNaN(C) || isNaN(D) || isNaN(E) || isNaN(F)) return showAlert('格式錯誤', '請輸入正確的數字！');
-      if (A < 0 || A > 300 || C < 0 || C > 300 || D < 0 || D > 300 || F < 0 || F > 300) return showAlert('數值超出範圍', 'ER (%) 必須介於 0 ~ 300 之間，請重新確認。');
-      if (B <= 0 || B > 500) return showAlert('數值超出範圍', 'M 料重量 (Kg) 必須大於 0 且不超過 500。');
-      if (E < 0 || E > 100) return showAlert('數值超出範圍', 'R 料添加量 (%) 必須介於 0 ~ 100 之間。');
-      if (E > 0 && rF === '') return showAlert('缺少 R 料倍率', '您輸入了 R 料添加量，請一併填寫 R 料的 ER (%)。');
-      if (C === D) return showAlert('倍率衝突', 'L 料與 S 料的 ER (%) 不能完全相同，否則無法計算比例。');
+      if (isNaN(A) || isNaN(B) || isNaN(C) || isNaN(D) || isNaN(E) || isNaN(F)) return showAlert(t.errFmtTitle, t.errFmtMsg);
+      if (A < 0 || A > 300 || C < 0 || C > 300 || D < 0 || D > 300 || F < 0 || F > 300) return showAlert(t.errErTitle, t.errErMsg);
+      if (B <= 0 || B > 500) return showAlert(t.errWtTitle, t.errWtMsg);
+      if (E < 0 || E > 100) return showAlert(t.errRatTitle, t.errRatMsg);
+      if (E > 0 && rF === '') return showAlert(t.errRErTitle, t.errRErMsg);
+      if (C === D) return showAlert(t.errSameTitle, t.errSameMsg);
       const I = B * (A - D + (D * E) / 100 - (E * F) / 100) / (C - D);
       const J = B - I - (E * B) / 100;
       const K = (E * B) / 100;
-      if (I < -0.01 || J < -0.01 || K < -0.01) return showAlert('無法調配此目標倍率', '計算結果出現負數！代表目前的 L 料、S 料與 R 料倍率組合，無法調配出您設定的 M 料目標 ER (%)，請檢查輸入數值。');
+      if (I < -0.01 || J < -0.01 || K < -0.01) return showAlert(t.errNegTitle, t.errNegMsg);
+      lastC = C; lastD = D; lastE = E; lastF = F;
       const fmt = n => formatBlueDecimal(Math.max(0, n).toFixed(1));
       document.getElementById('resG').innerHTML = fmt(A);
       document.getElementById('resH').innerHTML = fmt(B);
       document.getElementById('resI').innerHTML = fmt(I);
       document.getElementById('resJ').innerHTML = fmt(J);
       document.getElementById('resK').innerHTML = fmt(K);
-      document.getElementById('titleL').innerText = `L 料 / ${Math.max(0, C).toFixed(1)} % ER`;
-      document.getElementById('titleS').innerText = `S 料 / ${Math.max(0, D).toFixed(1)} % ER`;
-      document.getElementById('titleR').innerText = E > 0 ? `R 料 / ${Math.max(0, F).toFixed(1)} % ER` : `R 料 / -- % ER`;
+      updateResultHeaders();
       document.getElementById('page-input').classList.remove('active');
       document.getElementById('page-result').classList.add('active');
       window.scrollTo(0, 0);
@@ -289,6 +390,7 @@
       document.getElementById('page-input').classList.add('active');
       window.scrollTo(0, 0);
     }
+    applyLang();
   </script>
 </body>
 </html>
