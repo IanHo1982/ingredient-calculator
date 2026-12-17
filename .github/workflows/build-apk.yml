@@ -31,14 +31,22 @@ jobs:
           npx cap init "大/小料計算器" "com.huali.ingredientcalc" --web-dir=www
           npx cap add android
 
-      - name: Apply Custom App Icon
+      - name: Apply Full-Bleed App Icon
         run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          convert app-icon.png -resize 512x512! icon-base.png
+          convert app-icon.png -resize 740x740! -gravity center -extent 512x512 icon-full.png
           for dir in android/app/src/main/res/mipmap-*; do
-            cp app-icon.png "$dir/ic_launcher.png"
-            cp app-icon.png "$dir/ic_launcher_round.png"
-            cp app-icon.png "$dir/ic_launcher_foreground.png"
+            cp icon-base.png "$dir/ic_launcher.png"
+            cp icon-base.png "$dir/ic_launcher_round.png"
+            cp icon-full.png "$dir/ic_launcher_foreground.png"
           done
+          cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#1D63B8</color>
+          </resources>
+          EOF
 
       - name: Build Debug APK
         run: |
