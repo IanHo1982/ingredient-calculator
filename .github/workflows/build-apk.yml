@@ -33,15 +33,12 @@ jobs:
 
       - name: Apply Full-Bleed App Icon
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
-          convert app-icon.png -resize 512x512! icon-base.png
-          convert app-icon.png -resize 740x740! -gravity center -extent 512x512 icon-full.png
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for dir in android/app/src/main/res/mipmap-*; do
-            cp icon-base.png "$dir/ic_launcher.png"
-            cp icon-base.png "$dir/ic_launcher_round.png"
-            cp icon-full.png "$dir/ic_launcher_foreground.png"
+            cp app-icon.png "$dir/ic_launcher.png"
+            cp app-icon.png "$dir/ic_launcher_round.png"
+            cp app-icon.png "$dir/ic_launcher_foreground.png"
           done
-          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#1D63B8</color>\n</resources>\n' > android/app/src/main/res/values/ic_launcher_background.xml
 
       - name: Build Debug APK
         run: |
