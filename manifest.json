@@ -1,1 +1,16 @@
+{
+  "name": "Ingredient Calculator",
+  "short_name": "ER Calc",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F2F4F8",
+  "theme_color": "#0047AB",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
 
